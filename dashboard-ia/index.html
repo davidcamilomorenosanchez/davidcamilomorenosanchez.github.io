@@ -9,12 +9,12 @@
 <meta property="og:description" content="KPIs de portafolio sobre 1.757 casos de uso de IA del gobierno federal de EE. UU. Datos públicos, filtros interactivos y medidas DAX para Power BI.">
 <meta property="og:image" content="https://davidcamilomorenosanchez.github.io/dashboard-ia/og.png">
 <style>
-:root{--ink:#16213a;--muted:#5a6475;--line:#dfe3ea;--bg:#f6f8fb;--card:#fff;--accent:#1f3864;--soft:#eef2f9;--c1:#1f3864;--c2:#3f7cc4;--c3:#8fb7e3;--ok:#2e8b57;--warn:#d98e04;--bad:#b3423a}
+:root{--ink:#16213a;--muted:#5a6475;--line:#dfe3ea;--bg:#f6f8fb;--card:#fff;--accent:#0b1f44;--soft:#e8f2ff;--c1:#118DFF;--c2:#12239E;--c3:#E66C37;--ok:#2e8b57;--warn:#d98e04;--bad:#b3423a}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--accent)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-header.top{background:var(--accent);color:#fff;padding:22px 0 18px}
+header.top{background:linear-gradient(100deg,#0b1f44 0%,#12239E 70%,#118DFF 100%);color:#fff;padding:22px 0 18px;border-bottom:4px solid #E66C37}
 header.top .wrap{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
 h1{margin:0 0 4px;font-size:24px;line-height:1.25}
 header p{margin:0;opacity:.9;max-width:70ch;font-size:14px}
@@ -25,12 +25,20 @@ header p{margin:0;opacity:.9;max-width:70ch;font-size:14px}
 .filters select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:14px}
 .btn{padding:7px 12px;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;cursor:pointer;font:inherit;font-size:14px;align-self:end}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--k,#118DFF);border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(11,31,68,.06)}
+.kpi:nth-child(2){--k:#E66C37}.kpi:nth-child(3){--k:#12239E}.kpi:nth-child(4){--k:#E044A7}.kpi:nth-child(5){--k:#D64550}.kpi:nth-child(6){--k:#744EC2}
 .kpi small{display:block;color:var(--muted);font-size:12.5px}
-.kpi b{display:block;font-size:28px;line-height:1.2;color:var(--accent);margin:2px 0}
+.kpi b{display:block;font-size:28px;line-height:1.2;color:#0b1f44;margin:2px 0}
 .kpi span{font-size:12px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(11,31,68,.06)}
+.card h2{border-left:4px solid #118DFF;padding-left:8px}
+.tm{position:relative;height:340px;border-radius:8px;overflow:hidden}
+.tm div{position:absolute;color:#fff;font-size:12px;line-height:1.2;padding:5px 6px;overflow:hidden;border:2px solid #fff;border-radius:3px;cursor:pointer}
+.tm div b{display:block;font-size:13px}
+.pbi img{width:100%;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.pbi .imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.dl{display:inline-block;background:#E66C37;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px}
 .card h2{margin:0 0 2px;font-size:15px}
 .card .sub{color:var(--muted);font-size:12.5px;margin-bottom:8px}
 .ch{position:relative;height:270px}
@@ -81,15 +89,17 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:revert}
 <div class="grid">
 <div class="card"><h2><span data-l="es">Embudo del portafolio por etapa</span><span data-l="en">Portfolio funnel by stage</span></h2><div class="sub"><span data-l="es">Cantidad de proyectos en cada etapa del ciclo de vida</span><span data-l="en">Number of projects in each lifecycle stage</span></div><div class="ch"><canvas id="c-stage"></canvas></div></div>
 <div class="card"><h2><span data-l="es">Proyectos iniciados e implementados por año (2015–2024)</span><span data-l="en">Projects started and implemented per year (2015–2024)</span></h2><div class="sub"><span data-l="es">Ritmo de arranque vs. entrega</span><span data-l="en">Start pace vs. delivery pace</span></div><div class="ch"><canvas id="c-year"></canvas></div></div>
-<div class="card wide"><h2><span data-l="es">Agencias con más proyectos: avance por etapa</span><span data-l="en">Agencies with the most projects: progress by stage</span></h2><div class="sub"><span data-l="es">Top 12 del filtro actual, apilado por etapa</span><span data-l="en">Top 12 of the current filter, stacked by stage</span></div><div class="ch tall"><canvas id="c-agency"></canvas></div></div>
-<div class="card"><h2><span data-l="es">Proyectos por área temática</span><span data-l="en">Projects by topic area</span></h2><div class="sub"><span data-l="es">Dónde se concentra la inversión en IA</span><span data-l="en">Where AI effort is concentrated</span></div><div class="ch tall"><canvas id="c-topic"></canvas></div></div>
-<div class="card"><h2><span data-l="es">Tiempo de ciclo mediano por área (meses)</span><span data-l="en">Median cycle time by topic (months)</span></h2><div class="sub"><span data-l="es">Del inicio a la implementación; solo áreas con 8+ proyectos con fechas válidas</span><span data-l="en">From start to implementation; only topics with 8+ projects with valid dates</span></div><div class="ch tall"><canvas id="c-lead"></canvas></div></div>
 <div class="card"><h2><span data-l="es">Riesgo e impacto</span><span data-l="en">Risk and impact</span></h2><div class="sub"><span data-l="es">Clasificación reportada por cada agencia</span><span data-l="en">Classification as reported by each agency</span></div><div class="ch"><canvas id="c-impact"></canvas></div></div>
+<div class="card wide"><h2><span data-l="es">Agencias con más proyectos: avance por etapa</span><span data-l="en">Agencies with the most projects: progress by stage</span></h2><div class="sub"><span data-l="es">Top 12 del filtro actual, apilado por etapa</span><span data-l="en">Top 12 of the current filter, stacked by stage</span></div><div class="ch tall"><canvas id="c-agency"></canvas></div></div>
+<div class="card"><h2><span data-l="es">Mapa de áreas: ¿dónde se concentra la IA?</span><span data-l="en">Topic map: where is AI concentrated?</span></h2><div class="sub"><span data-l="es">Treemap: el tamaño es la cantidad de proyectos; clic para filtrar por área</span><span data-l="en">Treemap: size is project count; click to filter by topic</span></div><div class="tm" id="c-topic"></div></div>
+<div class="card"><h2><span data-l="es">Tiempo de ciclo mediano por área (meses)</span><span data-l="en">Median cycle time by topic (months)</span></h2><div class="sub"><span data-l="es">Del inicio a la implementación; solo áreas con 8+ proyectos con fechas válidas</span><span data-l="en">From start to implementation; only topics with 8+ projects with valid dates</span></div><div class="ch tall"><canvas id="c-lead"></canvas></div></div>
 <div class="card"><h2><span data-l="es">Modelo de ejecución (contratado vs. interno)</span><span data-l="en">Delivery model (contracted vs. in-house)</span></h2><div class="sub"><span data-l="es">Solo proyectos con el dato reportado</span><span data-l="en">Only projects with the field reported</span></div><div class="ch"><canvas id="c-source"></canvas></div></div>
+<div class="card wide"><h2><span data-l="es">Cronograma Gantt: ventana típica de ejecución por área</span><span data-l="en">Gantt: typical execution window by topic</span></h2><div class="sub"><span data-l="es">Cada barra va del año de inicio mediano al fin estimado (inicio + tiempo de ciclo mediano). Áreas con 3+ proyectos con fechas válidas</span><span data-l="en">Each bar runs from the median start year to the estimated end (start + median cycle time). Topics with 3+ projects with valid dates</span></div><div class="ch tall"><canvas id="c-gantt"></canvas></div></div>
 <div class="card wide"><h2><span data-l="es">Detalle de proyectos</span><span data-l="en">Project detail</span></h2><div class="sub" id="t-count"></div>
 <input type="search" id="q" placeholder="Buscar / Search…" aria-label="Buscar / Search">
 <div style="overflow-x:auto"><table><thead><tr><th><span data-l="es">Proyecto</span><span data-l="en">Project</span></th><th><span data-l="es">Agencia</span><span data-l="en">Agency</span></th><th><span data-l="es">Área</span><span data-l="en">Topic</span></th><th><span data-l="es">Etapa</span><span data-l="en">Stage</span></th><th><span data-l="es">Inicio</span><span data-l="en">Start</span></th></tr></thead><tbody id="tb"></tbody></table></div></div>
 </div>
+
 
 <div class="card" style="margin-top:14px"><h2><span data-l="es">Qué dice el portafolio (con los filtros actuales)</span><span data-l="en">What the portfolio says (with current filters)</span></h2><ul class="insights" id="ins"></ul></div>
 
@@ -124,7 +134,8 @@ var T={
   none:"No projects match these filters."}
 };
 var STAGES=["1 Planning","2 Development","3 Implementation","4 Operation","5 Retired"];
-var SCOL=["#9fc3e8","#6aa3da","#3f7cc4","#1f3864","#b8bec9"];
+var SCOL=["#D9B300","#E66C37","#118DFF","#12239E","#b8bec9"];
+var PAL=["#118DFF","#12239E","#E66C37","#6B007B","#E044A7","#744EC2","#D9B300","#D64550","#2E8B57","#0b8a99","#8a6f5a"];
 var lang="es";
 var F={agency:"",topic:"",stage:"",impact:"",from:"",to:"",q:""};
 var charts={};
@@ -189,7 +200,7 @@ function render(){
  var ys=[];for(var y=2015;y<=2024;y++)ys.push(y);
  var a=ys.map(function(y){return rows.filter(function(r){return r[6]===y}).length});
  var b=ys.map(function(y){return rows.filter(function(r){return r[7]===y}).length});
- mk("c-year",{type:"bar",data:{labels:ys,datasets:[{label:t.started,data:a,backgroundColor:"#8fb7e3"},{label:t.impl,data:b,type:"line",borderColor:"#1f3864",backgroundColor:"#1f3864",tension:.25,pointRadius:3}]},options:Object.assign({},base,{plugins:{legend:{display:true,position:"bottom"}},scales:{y:{beginAtZero:true}}})});
+ mk("c-year",{type:"bar",data:{labels:ys,datasets:[{label:t.started,data:a,backgroundColor:"#118DFF"},{label:t.impl,data:b,type:"line",borderColor:"#E66C37",backgroundColor:"#E66C37",tension:.25,pointRadius:3}]},options:Object.assign({},base,{plugins:{legend:{display:true,position:"bottom"}},scales:{y:{beginAtZero:true}}})});
  // agency
  var ac={};rows.forEach(function(r){ac[r[1]]=ac[r[1]]||{tot:0};ac[r[1]].tot++;ac[r[1]][r[3]]=(ac[r[1]][r[3]]||0)+1});
  var top=Object.keys(ac).sort(function(x,y){return ac[y].tot-ac[x].tot}).slice(0,12);
@@ -197,19 +208,43 @@ function render(){
  // topic
  var tc={};rows.forEach(function(r){tc[r[2]]=(tc[r[2]]||0)+1});
  var tk=Object.keys(tc).sort(function(x,y){return tc[y]-tc[x]});
- mk("c-topic",{type:"bar",data:{labels:tk.map(function(k){return t.topic[k]||k}),datasets:[{data:tk.map(function(k){return tc[k]}),backgroundColor:"#3f7cc4"}]},options:Object.assign({},base,{indexAxis:"y",scales:{x:{beginAtZero:true}}})});
+
+ // treemap (slice-and-dice squarified-lite)
+ var tm=document.getElementById("c-topic");tm.innerHTML="";
+ (function(){
+  var items=tk.map(function(k,i){return{k:k,v:tc[k],c:PAL[Object.keys(t.topic).indexOf(k)%PAL.length]}});
+  var W=tm.clientWidth||500,H=tm.clientHeight||340;
+  function lay(its,x,y,w,h){
+   if(!its.length)return;
+   if(its.length===1){box(its[0],x,y,w,h);return}
+   var tot=its.reduce(function(s,i){return s+i.v},0),acc=0,j=0;
+   while(j<its.length-1&&acc+its[j].v<tot/2){acc+=its[j].v;j++}
+   if(j===0){acc=its[0].v;j=1}
+   var a=its.slice(0,j),b=its.slice(j),fa=acc/tot;
+   if(w>=h){lay(a,x,y,w*fa,h);lay(b,x+w*fa,y,w*(1-fa),h)}else{lay(a,x,y,w,h*fa);lay(b,x,y+h*fa,w,h*(1-fa))}
+  }
+  function box(i,x,y,w,h){var d=document.createElement("div");d.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px;background:"+i.c;
+   d.title=(t.topic[i.k]||i.k)+": "+fmt(i.v);
+   d.innerHTML="<b></b>"+fmt(i.v);d.firstChild.textContent=(w>60&&h>34)?(t.topic[i.k]||i.k):"";
+   d.onclick=function(){F.topic=(F.topic===i.k)?"":i.k;document.getElementById("f-topic").value=F.topic;render()};tm.appendChild(d)}
+  lay(items,0,0,W,H);
+ })();
+ // gantt
+ var gs={};rows.forEach(function(r){if(r[8]!==null&&r[6]){(gs[r[2]]=gs[r[2]]||{y:[],m:[]});gs[r[2]].y.push(r[6]);gs[r[2]].m.push(r[8])}});
+ var gk=Object.keys(gs).filter(function(k){return gs[k].y.length>=3}).map(function(k){var s=median(gs[k].y),d=median(gs[k].m)/12;return{k:k,s:s,e:s+d}}).sort(function(x,y){return x.s-y.s||x.e-y.e});
+ mk("c-gantt",{type:"bar",data:{labels:gk.map(function(g){return t.topic[g.k]||g.k}),datasets:[{data:gk.map(function(g){return[g.s,g.e]}),backgroundColor:gk.map(function(g){return PAL[Object.keys(t.topic).indexOf(g.k)%PAL.length]}),borderRadius:4,barPercentage:.7}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){var v=c.raw;return (Math.round(v[0]*10)/10)+" → "+(Math.round(v[1]*10)/10)+" ("+(Math.round((v[1]-v[0])*12))+" "+t.months+")"}}}},scales:{x:{min:2018,max:2027,ticks:{callback:function(v){return String(v)}}}}}});
  // lead by topic
  var lt={};rows.forEach(function(r){if(r[8]!==null){(lt[r[2]]=lt[r[2]]||[]).push(r[8])}});
  var lk=Object.keys(lt).filter(function(k){return lt[k].length>=8}).sort(function(x,y){return median(lt[y])-median(lt[x])});
- mk("c-lead",{type:"bar",data:{labels:lk.map(function(k){return t.topic[k]||k}),datasets:[{data:lk.map(function(k){return Math.round(median(lt[k])*10)/10}),backgroundColor:"#d98e04"}]},options:Object.assign({},base,{indexAxis:"y",scales:{x:{beginAtZero:true}}})});
+ mk("c-lead",{type:"bar",data:{labels:lk.map(function(k){return t.topic[k]||k}),datasets:[{data:lk.map(function(k){return Math.round(median(lt[k])*10)/10}),backgroundColor:"#E66C37"}]},options:Object.assign({},base,{indexAxis:"y",scales:{x:{beginAtZero:true}}})});
  // impact
  var ic={};rows.forEach(function(r){ic[r[4]]=(ic[r[4]]||0)+1});
  var ik=["Neither","Rights-impacting","Safety-impacting","Rights & Safety","Unknown"].filter(function(k){return ic[k]});
- mk("c-impact",{type:"doughnut",data:{labels:ik.map(function(k){return t.impact[k]}),datasets:[{data:ik.map(function(k){return ic[k]}),backgroundColor:["#8fb7e3","#d98e04","#b3423a","#7b2d26","#c9ced8"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right"}}}});
+ mk("c-impact",{type:"doughnut",data:{labels:ik.map(function(k){return t.impact[k]}),datasets:[{data:ik.map(function(k){return ic[k]}),backgroundColor:["#118DFF","#E66C37","#D64550","#6B007B","#c9ced8"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right"}}}});
  // sourcing
  var sc={};rows.forEach(function(r){if(r[5]!=="Unknown"){sc[r[5]]=(sc[r[5]]||0)+1}});
  var sk=["Contracted","In-house","Mixed"].filter(function(k){return sc[k]});
- mk("c-source",{type:"doughnut",data:{labels:sk.map(function(k){return t.source[k]}),datasets:[{data:sk.map(function(k){return sc[k]}),backgroundColor:["#1f3864","#6aa3da","#b8d3ee"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right"}}}});
+ mk("c-source",{type:"doughnut",data:{labels:sk.map(function(k){return t.source[k]}),datasets:[{data:sk.map(function(k){return sc[k]}),backgroundColor:["#12239E","#118DFF","#E044A7"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right"}}}});
  // table
  var tb=document.getElementById("tb");tb.innerHTML="";
  document.getElementById("t-count").textContent=n?(fmt(Math.min(n,15))+" "+t.of+" "+fmt(n)+" "+t.proj):t.none;
