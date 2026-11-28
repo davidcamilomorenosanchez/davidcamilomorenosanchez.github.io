@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendador de citas por WhatsApp para un taller · David Camilo Moreno Sánchez</title>
+<meta name="description" content="Proyecto en diseño: agendador de citas por WhatsApp para un taller de motos. Alcance, flujo conversacional, arquitectura, riesgos y ruta por versiones. / Project in design: WhatsApp appointment scheduler for a motorcycle workshop.">
+<meta name="theme-color" content="#090e1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style>
+:root{--bg:#090e1c;--surf:#111a33;--surf2:#0d1530;--line:#22305a;--ink:#e8edf8;--muted:#9fb0d0;--soft:#b9c6e2;--cy:#22C7F2;--wh:#fff;--hd:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 'IBM Plex Sans',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--cy)}
+a:focus-visible,button:focus-visible,.tn:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header.bar{position:sticky;top:0;background:rgba(9,14,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px}
+nav a{margin-right:24px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+nav a:hover{color:var(--wh)}
+.lang button{border:1px solid var(--line);background:transparent;padding:5px 12px;border-radius:6px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--wh);color:var(--bg);border-color:var(--wh)}
+.hero{padding:36px 0 22px;display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--cy);background:var(--surf)}
+h1{margin:0;font:800 clamp(30px,4.4vw,46px)/1.1 var(--hd);color:var(--wh)}
+.role{font-size:clamp(17px,2.2vw,24px);font-style:italic;font-weight:500;color:var(--cy);margin:6px 0 0}
+.lead{margin:14px 0 0;color:var(--soft);max-width:64ch;font-size:15.5px}
+.cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1.5px solid var(--cy);color:var(--cy);text-decoration:none;font-size:14px;font-weight:700}
+.btn.p{background:var(--wh);border-color:var(--wh);color:var(--bg)}
+.btn.g{border-color:transparent;color:var(--muted);padding-left:8px;padding-right:8px}
+.btn:hover{filter:brightness(1.12)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 0}
+.stat{background:var(--surf);border-radius:8px;padding:9px 14px;display:flex;align-items:baseline;gap:10px;border-top:3px solid var(--wh)}
+.stat:nth-child(even){border-top-color:var(--cy)}
+.stat b{font:800 24px var(--hd);color:var(--wh);white-space:nowrap}
+.stat span{font-size:12px;line-height:1.25;color:var(--muted)}
+section{padding:34px 0 6px}
+h2{margin:0;font:800 28px/1.2 var(--hd);color:var(--wh)}
+.sub{margin:2px 0 14px;font-size:15px;font-style:italic;color:var(--cy)}
+/* timeline */
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--soft);padding-bottom:14px}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.exp{background:var(--wh)}.dot.edu{background:var(--cy)}
+.tlbox{position:relative;background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin-bottom:100px}
+.tline{position:absolute;left:0;right:0;top:229px;height:3px;background:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.tn{display:grid;grid-template-rows:200px 40px 200px;justify-items:center;border-radius:10px;cursor:default;--c:var(--wh)}
+.tn.edu{--c:var(--cy)}
+.tn:hover,.tn:focus-within{background:rgba(255,255,255,.05)}
+.ic{display:flex;flex-direction:column;align-items:center;color:var(--c);width:100%;min-height:0}
+.bd{width:72px;height:72px;flex:none}
+.stem{display:block;flex:1;width:2px;min-height:16px;background:var(--c);margin:0}
+.up .ic{grid-row:1}
+.dn .ic{grid-row:3;flex-direction:column-reverse}
+.yr{grid-row:2;align-self:center;z-index:1;background:var(--bg);border:2px solid var(--c);border-radius:8px;padding:5px 0;width:92px;text-align:center;font:800 14px var(--hd);color:var(--wh)}
+.tx{text-align:center;padding:12px 6px;width:100%}
+.up .tx{grid-row:3}
+.dn .tx{grid-row:1;align-self:end}
+.tx b{display:block;font:800 14px/1.25 var(--hd);color:var(--wh)}
+.tx span{display:block;font-size:12px;color:var(--soft);margin-top:4px;line-height:1.35}
+.tip{position:absolute;top:100%;margin-top:12px;left:var(--x);transform:translateX(-50%);width:380px;max-width:calc(100% - 8px);background:var(--surf);border:2px solid var(--c);border-radius:10px;padding:12px 14px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5);text-align:left;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+.tn.first .tip{left:0;transform:none}
+.tn.last .tip{left:auto;right:0;transform:none}
+.tn:hover .tip,.tn:focus .tip{opacity:1;visibility:visible}
+.tip strong{display:block;font:800 13px var(--hd);color:var(--c)}
+.tip p{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.tl-hint{position:absolute;left:0;right:0;top:100%;margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}
+@media(max-width:959px){
+.tlbox{padding:18px 16px;margin-bottom:0}
+.tline,.tl-hint{display:none}
+.tl{display:block}
+.tn{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto auto;column-gap:16px;padding:0 0 22px;justify-items:start;background:none!important}
+.ic,.up .ic,.dn .ic{grid-column:1;grid-row:1/4;flex-direction:column;align-items:center}
+.bd{width:56px;height:56px}
+.stem{min-height:20px;margin-top:4px}
+.tn:last-child .stem{display:none}
+.yr,.up .yr,.dn .yr{grid-column:2;grid-row:1;align-self:start;width:auto;padding:3px 12px}
+.tx,.up .tx,.dn .tx{grid-column:2;grid-row:2;align-self:start;text-align:left;padding:6px 0 0}
+.tip{position:static;transform:none!important;width:auto;max-width:none;opacity:1;visibility:visible;border:0;border-left:2px solid var(--c);border-radius:0;box-shadow:none;background:none;padding:2px 0 2px 12px;margin:6px 0 0;grid-column:2;grid-row:3}
+.tip strong{display:none}
+.tip p{margin:0;color:var(--soft)}
+}
+/* content */
+.job{margin-bottom:24px}
+.job h3{margin:0;font:800 18px var(--hd);color:var(--wh)}
+.job .meta{color:var(--muted);font-size:14px;margin-bottom:6px}
+ul{margin:6px 0 0;padding-left:20px;color:var(--soft)}
+li{margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font:800 17px/1.3 var(--hd);color:var(--wh)}
+.card .shots{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 0 12px}
+.card .shots img{width:100%;height:100%;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:8px;display:block}
+.card .shots a:first-child{grid-row:span 2}
+.card p{margin:0 0 10px;font-size:14.5px;color:var(--soft)}
+.card a{color:var(--wh);font-weight:600}
+.card a:hover{color:var(--cy)}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--surf2);border:1px solid var(--cy);color:var(--cy);border-radius:20px;padding:2px 10px;margin:0 6px 6px 0}
+.skills{margin:0}
+.skills dt{font:800 16px var(--hd);color:var(--wh);margin-top:12px}
+.skills dd{margin:2px 0 0;color:var(--soft)}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:6px 22px 20px;margin-top:34px}
+.panel h2{font-size:22px;padding-top:16px;margin-bottom:6px}
+.cta-band{margin-top:34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;background:linear-gradient(90deg,var(--surf),var(--surf2));border:1px solid var(--cy);border-radius:14px;padding:22px 26px}
+.cta-band h2{font-size:24px}
+.cta-band p{margin:4px 0 0;color:var(--soft);font-size:14px}
+footer{padding:20px 0 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--muted)}
+html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none!important}
+@media(max-width:700px){nav{display:none}.wrap,header.bar .wrap{padding-left:18px;padding-right:18px}.hero img{width:96px;height:96px}}
+
+.back{display:inline-block;margin:22px 0 0;font-size:14px;font-weight:600}
+.pg h1{font-size:clamp(26px,3.6vw,38px);margin-top:10px}
+.pg .lead{max-width:80ch}
+.viewer{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:auto;max-height:78vh}
+.viewer img{display:block;width:1500px;max-width:none;height:auto}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.cols h3{margin:0 0 6px;font:800 17px var(--hd);color:var(--wh)}
+.cols p,.cols li{font-size:14.5px;color:var(--soft)}
+.status{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--cy);color:var(--cy);border-radius:20px;padding:2px 12px;margin-top:6px}
+.fig{margin-top:26px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.fig p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.note{margin-top:26px;font-size:13px;color:var(--muted)}
+@media(max-width:700px){.viewer img{width:1100px}}
+</style>
+</head>
+<body class="pg">
+<header class="bar"><div class="wrap">
+<nav><a href="../">&larr; <span data-l="es">Portafolio</span><span data-l="en">Portfolio</span></a></nav>
+<div class="lang"><button id="b-es" type="button">ES</button> <button id="b-en" type="button">EN</button></div>
+</div></header>
+<main class="wrap">
+<h1><span data-l="es">Agendador de citas por WhatsApp para un taller de vehículos</span><span data-l="en">WhatsApp appointment scheduler for a vehicle workshop</span></h1>
+<span class="status"><span data-l="es">En diseño · aún no construido</span><span data-l="en">In design · not built yet</span></span>
+<p class="sub"><span data-l="es">Del registro de ventas a la agenda de citas, paso a paso</span><span data-l="en">From sales tracking to appointment booking, step by step</span></p>
+<p class="lead"><span data-l="es">Un amigo mecánico atiende un taller de motos y hoy no registra sus ventas ni lleva una agenda ordenada. Estoy diseñando, por fases, una herramienta propia para su taller. Esta página muestra cómo planteo el proyecto como gestor: problema, alcance, decisiones, riesgos y ruta de entrega.</span><span data-l="en">A friend who runs a motorcycle workshop does not track his sales or keep an organized schedule. I am designing, in phases, a tool built for his shop. This page shows how I frame the project as a project manager: problem, scope, decisions, risks and delivery roadmap.</span></p>
+<div class="fig"><img src="img/flujo.png" alt="Flowchart of the WhatsApp booking conversation" loading="lazy"><p><span data-l="es">Flujo conversacional del agendamiento: del primer mensaje del cliente al recordatorio y la confirmación.</span><span data-l="en">Booking conversation flow: from the first customer message to the reminder and confirmation.</span></p></div><div class="cols"><div><h3><span data-l="es">Problema</span><span data-l="en">Problem</span></h3><ul><li><span data-l="es">Las ventas no se registran, así que no se conoce la utilidad por servicio.</span><span data-l="en">Sales are not recorded, so profit per service is unknown.</span></li><li><span data-l="es">Las citas llegan por chat y se pierden, se cruzan o se olvidan.</span><span data-l="en">Appointments arrive by chat and get lost, overlap or are forgotten.</span></li><li><span data-l="es">El software genérico (por ejemplo Odoo) es demasiado grande para un taller pequeño.</span><span data-l="en">Generic software (for example Odoo) is too big for a small workshop.</span></li></ul></div><div><h3><span data-l="es">Alcance por fases</span><span data-l="en">Scope by phase</span></h3><ul><li><span data-l="es">Fase 1: registro de ventas con costo por servicio y cálculo de utilidad (prioridad más alta).</span><span data-l="en">Phase 1: sales log with cost per service and profit calculation (top priority).</span></li><li><span data-l="es">Fase 2: CRM de clientes.</span><span data-l="en">Phase 2: customer CRM.</span></li><li><span data-l="es">Fase 3: agendador de citas por WhatsApp (este diseño).</span><span data-l="en">Phase 3: WhatsApp appointment scheduler (this design).</span></li></ul></div><div><h3><span data-l="es">Decisiones tomadas</span><span data-l="en">Decisions made</span></h3><ul><li><span data-l="es">Construir una herramienta propia y simple, empezando con herramientas No Code / Low Code.</span><span data-l="en">Build a simple, purpose-made tool, starting with No Code / Low Code.</span></li><li><span data-l="es">Usar WhatsApp porque ya es el canal de los clientes del taller.</span><span data-l="en">Use WhatsApp because it is the channel the workshop customers already use.</span></li><li><span data-l="es">Empezar por lo mínimo y validar con uso real antes de automatizar más.</span><span data-l="en">Start with the minimum and validate with real use before automating more.</span></li></ul></div></div>
+<div class="fig"><img src="img/ruta.png" alt="Roadmap in three versions" loading="lazy"><p><span data-l="es">Ruta por versiones: cada paso se valida con uso real antes de pasar al siguiente.</span><span data-l="en">Roadmap by version: each step is validated with real use before moving on.</span></p></div><div class="fig"><img src="img/arquitectura.png" alt="Proposed architecture" loading="lazy"><p><span data-l="es">Arquitectura propuesta con la API oficial de WhatsApp Business y una capa de automatización.</span><span data-l="en">Proposed architecture with the official WhatsApp Business API and an automation layer.</span></p></div><div class="cols"><div><h3><span data-l="es">Riesgos y cómo los gestiono</span><span data-l="en">Risks and how I manage them</span></h3><ul><li><span data-l="es">Costos y trámites de la API oficial: empezar con un enlace de reserva sin API y pasar a la API solo si hay demanda.</span><span data-l="en">API costs and approvals: start with a booking link without the API and move to it only if there is demand.</span></li><li><span data-l="es">Bloqueo del número del taller: usar solo la API oficial y no librerías no oficiales.</span><span data-l="en">Workshop number getting blocked: use only the official API, never unofficial libraries.</span></li><li><span data-l="es">Alcance que crece: respetar el orden de las fases y cerrar cada una antes de abrir la siguiente.</span><span data-l="en">Scope creep: keep the phase order and close each one before opening the next.</span></li><li><span data-l="es">Que nadie lo use: validar la versión 1 con clientes reales antes de invertir más.</span><span data-l="en">Nobody uses it: validate version 1 with real customers before investing more.</span></li></ul></div><div><h3><span data-l="es">Indicadores de éxito</span><span data-l="en">Success metrics</span></h3><ul><li><span data-l="es">Citas agendadas por semana.</span><span data-l="en">Appointments booked per week.</span></li><li><span data-l="es">Inasistencias antes y después de los recordatorios.</span><span data-l="en">No-shows before and after reminders.</span></li><li><span data-l="es">Tiempo que el dueño ahorra coordinando citas.</span><span data-l="en">Time the owner saves coordinating appointments.</span></li><li><span data-l="es">Utilidad por servicio, gracias al registro de ventas de la fase 1.</span><span data-l="en">Profit per service, thanks to the phase 1 sales log.</span></li></ul></div><div><h3><span data-l="es">Herramientas previstas</span><span data-l="en">Planned tools</span></h3><ul><li>WhatsApp Business API (Meta Cloud API)</li><li>n8n / Make</li><li>Excel / Google Sheets</li><li><span data-l="es">IA para interpretar mensajes (versión 3)</span><span data-l="en">AI to interpret messages (version 3)</span></li></ul></div></div>
+<p class="note"><span data-l="es">Este proyecto está en etapa de diseño y planeación: todavía no hay una versión en uso ni resultados medidos. Lo publico para mostrar cómo estructuro el alcance, las decisiones y los riesgos de un proyecto.</span><span data-l="en">This project is in the design and planning stage: there is no version in use and no measured results yet. I publish it to show how I structure scope, decisions and risks.</span></p>
+</main>
+<footer><div class="wrap">© 2026 David Camilo Moreno Sánchez</div></footer>
+<script>
+(function(){
+var l="es";
+try{var s=localStorage.getItem("lang");if(s==="es"||s==="en"){l=s}else if((navigator.language||"").slice(0,2)==="en"){l="en"}}catch(e){if((navigator.language||"").slice(0,2)==="en"){l="en"}}
+function set(x){l=x;document.documentElement.lang=x;document.getElementById("b-es").className=x==="es"?"on":"";document.getElementById("b-en").className=x==="en"?"on":"";try{localStorage.setItem("lang",x)}catch(e){}}
+document.getElementById("b-es").onclick=function(){set("es")};
+document.getElementById("b-en").onclick=function(){set("en")};
+set(l);
+})();
+</script>
+</body>
+</html>
