@@ -14,57 +14,121 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://davidcamilomorenosanchez.github.io/og.png">
+<meta name="theme-color" content="#090e1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
 <style>
-:root{--ink:#16213a;--muted:#5a6475;--line:#dfe3ea;--bg:#fbfbfd;--card:#fff;--accent:#1f3864;--soft:#eef2f9}
+:root{--bg:#090e1c;--surf:#111a33;--surf2:#0d1530;--line:#22305a;--ink:#e8edf8;--muted:#9fb0d0;--soft:#b9c6e2;--cy:#22C7F2;--wh:#fff;--hd:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--accent)}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.bar{position:sticky;top:0;background:rgba(251,251,253,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
-header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
-nav a{margin-right:14px;text-decoration:none;color:var(--muted);font-size:14px}
-nav a:hover{color:var(--accent)}
-.lang button{border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;color:var(--muted)}
-.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.hero{padding:48px 0 28px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.hero img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 14px rgba(20,30,60,.18)}
-h1{margin:0 0 4px;font-size:32px;line-height:1.2;color:var(--accent)}
-.role{font-weight:600;margin:0 0 10px}
-.lead{margin:0;color:var(--muted);max-width:60ch}
-.cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);text-decoration:none;font-size:14px;font-weight:600}
-.btn.p{background:var(--accent);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 8px}
-.stat{background:var(--soft);border-radius:10px;padding:14px}
-.stat b{display:block;font-size:24px;color:var(--accent)}
-.stat span{font-size:13px;color:var(--muted)}
-section{padding:30px 0;border-top:1px solid var(--line)}
-h2{margin:0 0 16px;font-size:20px;color:var(--accent)}
-.job{margin-bottom:22px}
-.job h3{margin:0;font-size:17px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 'IBM Plex Sans',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--cy)}
+a:focus-visible,button:focus-visible,.tn:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header.bar{position:sticky;top:0;background:rgba(9,14,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px}
+nav a{margin-right:24px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+nav a:hover{color:var(--wh)}
+.lang button{border:1px solid var(--line);background:transparent;padding:5px 12px;border-radius:6px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--wh);color:var(--bg);border-color:var(--wh)}
+.hero{padding:36px 0 22px;display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--cy);background:var(--surf)}
+h1{margin:0;font:800 clamp(30px,4.4vw,46px)/1.1 var(--hd);color:var(--wh)}
+.role{font-size:clamp(17px,2.2vw,24px);font-style:italic;font-weight:500;color:var(--cy);margin:6px 0 0}
+.lead{margin:14px 0 0;color:var(--soft);max-width:64ch;font-size:15.5px}
+.cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1.5px solid var(--cy);color:var(--cy);text-decoration:none;font-size:14px;font-weight:700}
+.btn.p{background:var(--wh);border-color:var(--wh);color:var(--bg)}
+.btn.g{border-color:transparent;color:var(--muted);padding-left:8px;padding-right:8px}
+.btn:hover{filter:brightness(1.12)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 0}
+.stat{background:var(--surf);border-radius:8px;padding:9px 14px;display:flex;align-items:baseline;gap:10px;border-top:3px solid var(--wh)}
+.stat:nth-child(even){border-top-color:var(--cy)}
+.stat b{font:800 24px var(--hd);color:var(--wh);white-space:nowrap}
+.stat span{font-size:12px;line-height:1.25;color:var(--muted)}
+section{padding:34px 0 6px}
+h2{margin:0;font:800 28px/1.2 var(--hd);color:var(--wh)}
+.sub{margin:2px 0 14px;font-size:15px;font-style:italic;color:var(--cy)}
+/* timeline */
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--soft);padding-bottom:14px}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.exp{background:var(--wh)}.dot.edu{background:var(--cy)}
+.tlbox{position:relative;background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin-bottom:100px}
+.tline{position:absolute;left:0;right:0;top:229px;height:3px;background:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.tn{display:grid;grid-template-rows:200px 40px 200px;justify-items:center;border-radius:10px;cursor:default;--c:var(--wh)}
+.tn.edu{--c:var(--cy)}
+.tn:hover,.tn:focus-within{background:rgba(255,255,255,.05)}
+.ic{display:flex;flex-direction:column;align-items:center;color:var(--c);width:100%;min-height:0}
+.bd{width:72px;height:72px;flex:none}
+.stem{display:block;flex:1;width:2px;min-height:16px;background:var(--c);margin:0}
+.up .ic{grid-row:1}
+.dn .ic{grid-row:3;flex-direction:column-reverse}
+.yr{grid-row:2;align-self:center;z-index:1;background:var(--bg);border:2px solid var(--c);border-radius:8px;padding:5px 0;width:92px;text-align:center;font:800 14px var(--hd);color:var(--wh)}
+.tx{text-align:center;padding:12px 6px;width:100%}
+.up .tx{grid-row:3}
+.dn .tx{grid-row:1;align-self:end}
+.tx b{display:block;font:800 14px/1.25 var(--hd);color:var(--wh)}
+.tx span{display:block;font-size:12px;color:var(--soft);margin-top:4px;line-height:1.35}
+.tip{position:absolute;top:100%;margin-top:12px;left:var(--x);transform:translateX(-50%);width:380px;max-width:calc(100% - 8px);background:var(--surf);border:2px solid var(--c);border-radius:10px;padding:12px 14px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5);text-align:left;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+.tn.first .tip{left:0;transform:none}
+.tn.last .tip{left:auto;right:0;transform:none}
+.tn:hover .tip,.tn:focus .tip{opacity:1;visibility:visible}
+.tip strong{display:block;font:800 13px var(--hd);color:var(--c)}
+.tip p{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.tl-hint{position:absolute;left:0;right:0;top:100%;margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}
+@media(max-width:959px){
+.tlbox{padding:18px 16px;margin-bottom:0}
+.tline,.tl-hint{display:none}
+.tl{display:block}
+.tn{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto auto;column-gap:16px;padding:0 0 22px;justify-items:start;background:none!important}
+.ic,.up .ic,.dn .ic{grid-column:1;grid-row:1/4;flex-direction:column;align-items:center}
+.bd{width:56px;height:56px}
+.stem{min-height:20px;margin-top:4px}
+.tn:last-child .stem{display:none}
+.yr,.up .yr,.dn .yr{grid-column:2;grid-row:1;align-self:start;width:auto;padding:3px 12px}
+.tx,.up .tx,.dn .tx{grid-column:2;grid-row:2;align-self:start;text-align:left;padding:6px 0 0}
+.tip{position:static;transform:none!important;width:auto;max-width:none;opacity:1;visibility:visible;border:0;border-left:2px solid var(--c);border-radius:0;box-shadow:none;background:none;padding:2px 0 2px 12px;margin:6px 0 0;grid-column:2;grid-row:3}
+.tip strong{display:none}
+.tip p{margin:0;color:var(--soft)}
+}
+/* content */
+.job{margin-bottom:24px}
+.job h3{margin:0;font:800 18px var(--hd);color:var(--wh)}
 .job .meta{color:var(--muted);font-size:14px;margin-bottom:6px}
-ul{margin:6px 0 0;padding-left:20px}
+ul{margin:6px 0 0;padding-left:20px;color:var(--soft)}
 li{margin-bottom:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h3{margin:0 0 6px;font-size:16px}
-.card .shots{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font:800 17px/1.3 var(--hd);color:var(--wh)}
+.card .shots{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 0 12px}
 .card .shots img{width:100%;height:100%;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:8px;display:block}
 .card .shots a:first-child{grid-row:span 2}
-.card p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
-.tag{display:inline-block;font-size:12px;background:var(--soft);color:var(--accent);border-radius:20px;padding:2px 9px;margin:0 4px 4px 0}
-.skills dt{font-weight:600;margin-top:10px}
-.skills dd{margin:2px 0 0;color:var(--muted)}
-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-[data-l]{display:none}
-html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:revert}
-@media(max-width:560px){nav{display:none}h1{font-size:26px}}
+.card p{margin:0 0 10px;font-size:14.5px;color:var(--soft)}
+.card a{color:var(--wh);font-weight:600}
+.card a:hover{color:var(--cy)}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--surf2);border:1px solid var(--cy);color:var(--cy);border-radius:20px;padding:2px 10px;margin:0 6px 6px 0}
+.skills{margin:0}
+.skills dt{font:800 16px var(--hd);color:var(--wh);margin-top:12px}
+.skills dd{margin:2px 0 0;color:var(--soft)}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:6px 22px 20px;margin-top:34px}
+.panel h2{font-size:22px;padding-top:16px;margin-bottom:6px}
+.cta-band{margin-top:34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;background:linear-gradient(90deg,var(--surf),var(--surf2));border:1px solid var(--cy);border-radius:14px;padding:22px 26px}
+.cta-band h2{font-size:24px}
+.cta-band p{margin:4px 0 0;color:var(--soft);font-size:14px}
+footer{padding:20px 0 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--muted)}
+html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none!important}
+@media(max-width:700px){nav{display:none}.wrap,header.bar .wrap{padding-left:18px;padding-right:18px}.hero img{width:96px;height:96px}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
 <nav>
+<a href="#trayectoria"><span data-l="es">Trayectoria</span><span data-l="en">Career</span></a>
 <a href="#experiencia"><span data-l="es">Experiencia</span><span data-l="en">Experience</span></a>
 <a href="#proyectos"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></a>
 <a href="#herramientas"><span data-l="es">Herramientas</span><span data-l="en">Tools</span></a>
@@ -79,13 +143,14 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:revert}
 <div>
 <h1>David Camilo Moreno Sánchez</h1>
 <p class="role"><span data-l="es">Coordinador de proyectos · PMO · Administrador de proyectos</span><span data-l="en">Project Coordinator · PMO · Project Administrator</span></p>
-<p class="lead"><span data-l="es">Ingeniero Industrial con formación de máster en Gestión de Proyectos y más de 8 años de experiencia en coordinación de proyectos, operaciones e inteligencia de negocios. Hoy sumo IA y automatización a mi forma de trabajar. Colombia · disponible para trabajo remoto.</span><span data-l="en">Industrial Engineer with Master's-level training in Project Management and 8+ years of experience in project coordination, operations and business intelligence. I now add AI and automation to the way I work. Colombia · available for remote work.</span></p>
+<p class="lead"><span data-l="es">Ordeno proyectos complejos y los convierto en datos claros para decidir. Ingeniero Industrial con máster en Gestión de Proyectos, más de 8 años en PMO, operaciones e inteligencia de negocios, y ahora IA y automatización. Colombia.</span><span data-l="en">I turn complex projects into clear data for decision-making. Industrial Engineer with a Master’s in Project Management, 8+ years in PMO, operations and business intelligence, and now AI and automation. Colombia.</span></p>
 <div class="cta">
 <a class="btn p" href="cv/CV_ES_PRO_DAVID_MORENO.pdf" data-l="es">Descargar CV (ES)</a>
 <a class="btn p" href="cv/CV_EN_PRO_DAVID_MORENO.pdf" data-l="en">Download CV (EN)</a>
-<a class="btn" href="cv/CV_EN_PRO_DAVID_MORENO.pdf" data-l="es">CV en inglés</a>
-<a class="btn" href="cv/CV_ES_PRO_DAVID_MORENO.pdf" data-l="en">CV in Spanish</a>
-<a class="btn" href="https://linkedin.com/in/davidcms">LinkedIn</a>
+<a class="btn" href="#proyectos"><span data-l="es">Ver proyectos</span><span data-l="en">View projects</span></a>
+<a class="btn g" href="cv/CV_EN_PRO_DAVID_MORENO.pdf" data-l="es">CV en inglés</a>
+<a class="btn g" href="cv/CV_ES_PRO_DAVID_MORENO.pdf" data-l="en">CV in Spanish</a>
+<a class="btn g" href="https://linkedin.com/in/davidcms">LinkedIn →</a>
 </div>
 </div>
 </div>
@@ -93,11 +158,66 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:revert}
 <div class="stat"><b>8+</b><span data-l="es">años de experiencia</span><span data-l="en">years of experience</span></div>
 <div class="stat"><b>200</b><span data-l="es">proyectos en portafolio</span><span data-l="en">projects in portfolio</span></div>
 <div class="stat"><b>10</b><span data-l="es">países de LATAM</span><span data-l="en">LATAM countries</span></div>
-<div class="stat"><b>USD 2M</b><span data-l="es">presupuesto máximo por proyecto</span><span data-l="en">largest project budget</span></div>
+<div class="stat"><b>USD 2M</b><span data-l="es">presupuesto máx.</span><span data-l="en">largest budget</span></div>
 </div>
 
+<section id="trayectoria" class="tls">
+<div class="tl-head"><div><h2><span data-l="es">Mi trayectoria, año por año</span><span data-l="en">My career, year by year</span></h2><p class="sub"><span data-l="es">Experiencia y estudios en una sola línea de tiempo</span><span data-l="en">Experience and studies on a single timeline</span></p></div>
+<div class="legend"><span><i class="dot exp"></i><span data-l="es">Experiencia</span><span data-l="en">Experience</span></span><span><i class="dot edu"></i><span data-l="es">Estudios y certificaciones</span><span data-l="en">Education and certifications</span></span></div></div>
+<div class="tlbox"><div class="tline"></div><div class="tl">
+<div class="tn up first edu" tabindex="0" style="--x:6.250%">
+<div class="ic"><svg class="bd" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2"/><circle cx="36" cy="36" r="27" fill="none" stroke="currentColor" stroke-opacity=".28"/><g transform="translate(15.6 15.6) scale(1.7)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V4h4v17z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M3 21V9l6 4V9l6 4V4h4v17z M3 21h18 M7 17h2 M12 17h2" fill="none" stroke="currentColor" stroke-width="1.4"/></g></svg><i class="stem"></i></div>
+<div class="yr">2008–16</div>
+<div class="tx"><b><span data-l="es">Ingeniería Industrial</span><span data-l="en">Industrial Engineering</span></b><span><span data-l="es">Universidad Cooperativa de Colombia</span><span data-l="en">Universidad Cooperativa de Colombia</span></span></div>
+<div class="tip"><strong><span data-l="es">Ingeniería Industrial</span><span data-l="en">Industrial Engineering</span> · 2008–16</strong><p><span data-l="es">Formación en diseño y optimización de procesos: la base de mi enfoque en operaciones, mejora continua y gestión de proyectos.</span><span data-l="en">Training in process design and optimization: the foundation of my approach to operations, continuous improvement and project management.</span></p></div>
+</div>
+<div class="tn dn exp" tabindex="0" style="--x:18.750%">
+<div class="ic"><svg class="bd" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2"/><circle cx="36" cy="36" r="27" fill="none" stroke="currentColor" stroke-opacity=".28"/><g transform="translate(15.6 15.6) scale(1.7)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M3 4h18v12H3z M12 16v4 M8 20h8 M7 12V9 M11 12V7 M15 12v-4" fill="none" stroke="currentColor" stroke-width="1.4"/></g></svg><i class="stem"></i></div>
+<div class="yr">2013–14</div>
+<div class="tx"><b><span data-l="es">Capacitación en licenciamiento Microsoft</span><span data-l="en">Microsoft licensing training</span></b><span><span data-l="es">MPS Mayorista de Colombia</span><span data-l="en">MPS Mayorista de Colombia</span></span></div>
+<div class="tip"><strong><span data-l="es">Capacitación en licenciamiento Microsoft</span><span data-l="en">Microsoft licensing training</span> · 2013–14</strong><p><span data-l="es">Creé una guía de licenciamiento por volumen de 47 diapositivas y la usé en un plan de capacitación masiva a canales de venta de Microsoft, formando a grupos de empleados de distintas empresas.</span><span data-l="en">I created a 47-slide volume licensing guide and used it in a mass training plan for Microsoft sales channels, teaching groups of employees from different companies.</span></p></div>
+</div>
+<div class="tn up exp" tabindex="0" style="--x:31.250%">
+<div class="ic"><svg class="bd" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2"/><circle cx="36" cy="36" r="27" fill="none" stroke="currentColor" stroke-opacity=".28"/><g transform="translate(15.6 15.6) scale(1.7)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M3 4h18v16H3z M7 16v-3 M11 16V9 M15 16v-5 M6 9l4-3 4 2 4-3" fill="none" stroke="currentColor" stroke-width="1.4"/></g></svg><i class="stem"></i></div>
+<div class="yr">2015–17</div>
+<div class="tx"><b><span data-l="es">Analista de inteligencia de negocios</span><span data-l="en">Business Intelligence Analyst</span></b><span><span data-l="es">Felgas</span><span data-l="en">Felgas</span></span></div>
+<div class="tip"><strong><span data-l="es">Analista de inteligencia de negocios</span><span data-l="en">Business Intelligence Analyst</span> · 2015–17</strong><p><span data-l="es">Extracción y validación de datos, modelado, dashboards e informes de KPI y de gestión.</span><span data-l="en">Data extraction and validation, modeling, dashboards and KPI and management reports.</span></p></div>
+</div>
+<div class="tn dn exp" tabindex="0" style="--x:43.750%">
+<div class="ic"><svg class="bd" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2"/><circle cx="36" cy="36" r="27" fill="none" stroke="currentColor" stroke-opacity=".28"/><g transform="translate(15.6 15.6) scale(1.7)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.4"/></g></svg><i class="stem"></i></div>
+<div class="yr">2017–18</div>
+<div class="tx"><b><span data-l="es">Analista de operaciones y mejora continua</span><span data-l="en">Operations & Continuous Improvement Analyst</span></b><span><span data-l="es">Codere</span><span data-l="en">Codere</span></span></div>
+<div class="tip"><strong><span data-l="es">Analista de operaciones y mejora continua</span><span data-l="en">Operations & Continuous Improvement Analyst</span> · 2017–18</strong><p><span data-l="es">Análisis de procesos y KPI. Soluciones en Power Pivot y SharePoint que automatizaron reportes y redujeron tareas manuales.</span><span data-l="en">Process and KPI analysis. Power Pivot and SharePoint solutions that automated reporting and reduced manual work.</span></p></div>
+</div>
+<div class="tn up exp" tabindex="0" style="--x:56.250%">
+<div class="ic"><svg class="bd" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2"/><circle cx="36" cy="36" r="27" fill="none" stroke="currentColor" stroke-opacity=".28"/><g transform="translate(15.6 15.6) scale(1.7)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9 5 9-5-9-5z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M21 8l-9-5-9 5v8l9 5 9-5z M3 8l9 5 9-5 M12 13v8 M7.5 5.5l9 5" fill="none" stroke="currentColor" stroke-width="1.4"/></g></svg><i class="stem"></i></div>
+<div class="yr">2018–19</div>
+<div class="tx"><b><span data-l="es">Analista de operaciones</span><span data-l="en">Operations Analyst</span></b><span><span data-l="es">3M</span><span data-l="en">3M</span></span></div>
+<div class="tip"><strong><span data-l="es">Analista de operaciones</span><span data-l="en">Operations Analyst</span> · 2018–19</strong><p><span data-l="es">Programas de incentivos para hasta 120 clientes: cálculos, conciliaciones y cierre mensual. Reportes automatizados con Power BI.</span><span data-l="en">Incentive programs for up to 120 customers: calculations, reconciliations and month-end close. Reports automated with Power BI.</span></p></div>
+</div>
+<div class="tn dn edu" tabindex="0" style="--x:68.750%">
+<div class="ic"><svg class="bd" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2"/><circle cx="36" cy="36" r="27" fill="none" stroke="currentColor" stroke-opacity=".28"/><g transform="translate(15.6 15.6) scale(1.7)" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M2 9l10-5 10 5-10 5z M6 11.5v4.5c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5 M22 9v6" fill="none" stroke="currentColor" stroke-width="1.4"/></g></svg><i class="stem"></i></div>
+<div class="yr">2021–22</div>
+<div class="tx"><b><span data-l="es">Máster en Gestión de Proyectos</span><span data-l="en">Master’s in Project Management</span></b><span><span data-l="es">TECH Universidad Tecnológica</span><span data-l="en">TECH Technological University</span></span></div>
+<div class="tip"><strong><span data-l="es">Máster en Gestión de Proyectos</span><span data-l="en">Master’s in Project Management</span> · 2021–22</strong><p><span data-l="es">Formación avanzada en gestión de proyectos, cursada mientras trabajaba en Rockwell.</span><span data-l="en">Advanced project management training, completed while working at Rockwell.</span></p></div>
+</div>
+<div class="tn up exp" tabindex="0" style="--x:81.250%">
+<div class="ic"><svg class="bd" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2"/><circle cx="36" cy="36" r="27" fill="none" stroke="currentColor" stroke-opacity=".28"/><g transform="translate(15.6 15.6) scale(1.7)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z M12 12L20.5 3.5 M16.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.4"/></g></svg><i class="stem"></i></div>
+<div class="yr">2021–26</div>
+<div class="tx"><b><span data-l="es">Administrador de proyectos</span><span data-l="en">Project Administrator</span></b><span><span data-l="es">Rockwell Automation</span><span data-l="en">Rockwell Automation</span></span></div>
+<div class="tip"><strong><span data-l="es">Administrador de proyectos</span><span data-l="en">Project Administrator</span> · 2021–26</strong><p><span data-l="es">Apoyo PMO a Project Managers en hasta 200 proyectos en 10 países de LATAM. Presupuestos de USD 1K a 2M, SAP ERP y más de 3 dashboards en Power BI.</span><span data-l="en">PMO support to Project Managers on up to 200 projects in 10 LATAM countries. Budgets from USD 1K to 2M, SAP ERP and 3+ Power BI dashboards.</span></p></div>
+</div>
+<div class="tn dn last edu" tabindex="0" style="--x:93.750%">
+<div class="ic"><svg class="bd" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2"/><circle cx="36" cy="36" r="27" fill="none" stroke="currentColor" stroke-opacity=".28"/><g transform="translate(15.6 15.6) scale(1.7)" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l2 5.5 5.5 2-5.5 2L10 19l-2-5.5L2.5 11.5 8 9.5z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M10 4l2 5.5 5.5 2-5.5 2L10 19l-2-5.5L2.5 11.5 8 9.5z M19 3v4 M17 5h4 M19 16v4 M17 18h4" fill="none" stroke="currentColor" stroke-width="1.4"/></g></svg><i class="stem"></i></div>
+<div class="yr">2026</div>
+<div class="tx"><b><span data-l="es">IA y automatización</span><span data-l="en">AI and automation</span></b><span><span data-l="es">Claude 101 · Oracle AI for You</span><span data-l="en">Claude 101 · Oracle AI for You</span></span></div>
+<div class="tip"><strong><span data-l="es">IA y automatización</span><span data-l="en">AI and automation</span> · 2026</strong><p><span data-l="es">En 2026 me certifiqué en Claude 101 (Anthropic Academy) y AI for You (Oracle). Uso IA para automatizar reportes y flujos de trabajo.</span><span data-l="en">In 2026 I earned Claude 101 (Anthropic Academy) and AI for You (Oracle) certifications. I use AI to automate reporting and workflows.</span></p></div>
+</div>
+</div><div class="tl-hint"><span data-l="es">Pasa el cursor sobre cada hito para ver el detalle.</span><span data-l="en">Hover over each milestone for details.</span></div></div>
+</section>
+
 <section id="experiencia">
-<h2><span data-l="es">Experiencia profesional</span><span data-l="en">Professional experience</span></h2>
+<h2><span data-l="es">Experiencia en detalle</span><span data-l="en">Experience in detail</span></h2><p class="sub"><span data-l="es">Lo que hice en cada cargo</span><span data-l="en">What I did in each role</span></p>
 
 <div class="job">
 <h3>Rockwell Automation · <span data-l="es">Administrador de proyectos</span><span data-l="en">Project Administrator</span></h3>
@@ -145,7 +265,7 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:revert}
 </section>
 
 <section id="proyectos">
-<h2><span data-l="es">Proyectos</span><span data-l="en">Projects</span></h2>
+<h2><span data-l="es">Proyectos</span><span data-l="en">Projects</span></h2><p class="sub"><span data-l="es">Datos públicos, mapas y dashboards</span><span data-l="en">Public data, maps and dashboards</span></p>
 <div class="grid">
 <div class="card">
 <h3><span data-l="es">Mapa de afectaciones – Sismo Colombia 2026</span><span data-l="en">Damage map – Colombia 2026 earthquake</span></h3>
@@ -184,7 +304,7 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:revert}
 </div>
 </section>
 
-<section id="herramientas">
+<section id="herramientas" class="panel">
 <h2><span data-l="es">Herramientas y competencias</span><span data-l="en">Tools and skills</span></h2>
 <dl class="skills">
 <dt><span data-l="es">Gestión de proyectos</span><span data-l="en">Project management</span></dt>
@@ -196,24 +316,25 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:revert}
 </dl>
 </section>
 
-<section id="formacion">
+<section id="formacion" class="panel">
 <h2><span data-l="es">Formación e idiomas</span><span data-l="en">Education and languages</span></h2>
 <ul data-l="es">
-<li><b>Máster en Gestión de Proyectos</b> (título propio, no oficial) · TECH Universidad Tecnológica · 2021 – 2022</li>
+<li><b>Máster en Gestión de Proyectos</b> · TECH Universidad Tecnológica · 2021 – 2022</li>
 <li><b>Ingeniería Industrial</b> · Universidad Cooperativa de Colombia · 2008 – 2016</li>
 <li>Español nativo · Inglés intermedio (B1+), avanzando hacia B2</li>
 </ul>
 <ul data-l="en">
-<li><b>Master's in Project Management</b> (own degree, non-official) · TECH Technological University · 2021 – 2022</li>
+<li><b>Master's in Project Management</b> · TECH Technological University · 2021 – 2022</li>
 <li><b>Industrial Engineering</b> · Universidad Cooperativa de Colombia · 2008 – 2016</li>
 <li>Spanish native · English intermediate (B1+), working toward B2</li>
 </ul>
 </section>
 
-<section id="contacto">
-<h2><span data-l="es">Contacto</span><span data-l="en">Contact</span></h2>
-<p><a href="mailto:davidcamilomorenosanchez@gmail.com">davidcamilomorenosanchez@gmail.com</a> · <a href="https://linkedin.com/in/davidcms">linkedin.com/in/davidcms</a> · <a href="https://github.com/davidcamilomorenosanchez">GitHub</a></p>
+<section id="contacto" class="cta-band">
+<div><h2><span data-l="es">¿Buscas a alguien que ordene tu portafolio de proyectos?</span><span data-l="en">Looking for someone to bring order to your project portfolio?</span></h2><p><span data-l="es">Roles remotos de coordinación de proyectos, PMO y analítica.</span><span data-l="en">Remote roles in project coordination, PMO and analytics.</span></p></div>
+<a class="btn p" href="mailto:davidcamilomorenosanchez@gmail.com"><span data-l="es">Escríbeme →</span><span data-l="en">Write to me →</span></a>
 </section>
+<p style="margin:18px 0 0;font-size:13px;color:var(--muted)"><a href="mailto:davidcamilomorenosanchez@gmail.com">davidcamilomorenosanchez@gmail.com</a> · <a href="https://linkedin.com/in/davidcms">linkedin.com/in/davidcms</a> · <a href="https://github.com/davidcamilomorenosanchez">GitHub</a></p>
 </main>
 
 <footer><div class="wrap">© 2026 David Camilo Moreno Sánchez</div></footer>
