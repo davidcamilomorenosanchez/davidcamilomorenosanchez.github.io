@@ -49,6 +49,9 @@ li{margin-bottom:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card h3{margin:0 0 6px;font-size:16px}
+.card .shots{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 0 10px}
+.card .shots img{width:100%;height:100%;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:8px;display:block}
+.card .shots a:first-child{grid-row:span 2}
 .card p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
 .tag{display:inline-block;font-size:12px;background:var(--soft);color:var(--accent);border-radius:20px;padding:2px 9px;margin:0 4px 4px 0}
 .skills dt{font-weight:600;margin-top:10px}
@@ -151,6 +154,7 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:revert}
 <a href="https://github.com/davidcamilomorenosanchez/mapa-sismo-Colombia-2026">GitHub →</a>
 </div>
 <div class="card">
+<div class="shots"><a href="dashboard-ia/" aria-label="Dashboard PMO"><img src="dashboard-ia/img/pbi-1.png" alt="Dashboard PMO en Power BI: KPIs, treemap, dona y tendencias" loading="lazy"></a><a href="dashboard-ia/"><img src="dashboard-ia/img/pbi-2.png" alt="Gantt en Power BI" loading="lazy"></a><a href="dashboard-ia/"><img src="dashboard-ia/img/pbi-3.png" alt="Agencias y modelo de ejecución en Power BI" loading="lazy"></a></div>
 <h3><span data-l="es">Dashboard PMO: portafolio de proyectos de IA</span><span data-l="en">PMO dashboard: AI project portfolio</span></h3>
 <p><span data-l="es">KPIs de portafolio (tasa de entrega, pipeline, tiempo de ciclo, riesgo) sobre 1.757 casos de uso de IA del gobierno de EE. UU., con datos públicos, filtros interactivos, treemap y Gantt. Incluye el archivo .pbix para descargar.</span><span data-l="en">Portfolio KPIs (delivery rate, pipeline, cycle time, risk) on 1,757 US federal AI use cases, built on public data with interactive filters, treemap and Gantt. The .pbix file is available to download.</span></p>
 <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">PMO</span><span class="tag">AI</span><br>
