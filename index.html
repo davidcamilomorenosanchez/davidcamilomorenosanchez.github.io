@@ -119,6 +119,10 @@ li{margin-bottom:4px}
 .cta-band{margin-top:34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;background:linear-gradient(90deg,var(--surf),var(--surf2));border:1px solid var(--cy);border-radius:14px;padding:22px 26px}
 .cta-band h2{font-size:24px}
 .cta-band p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.video{max-width:820px}
+.video-frame{position:relative;padding-bottom:56.25%;height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surf)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .alt{margin:8px 0 0;font-size:13px;color:var(--muted)}
 footer{padding:20px 0 40px;color:var(--muted);font-size:13px}
 footer a{color:var(--muted)}
 html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none!important}
@@ -128,6 +132,7 @@ html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none!important}
 <body>
 <header class="bar"><div class="wrap">
 <nav>
+<a href="#video"><span data-l="es">Video</span><span data-l="en">Video</span></a>
 <a href="#trayectoria"><span data-l="es">Trayectoria</span><span data-l="en">Career</span></a>
 <a href="#experiencia"><span data-l="es">Experiencia</span><span data-l="en">Experience</span></a>
 <a href="#proyectos"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></a>
@@ -147,6 +152,7 @@ html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none!important}
 <div class="cta">
 <a class="btn p" href="cv/CV_ES_PRO_DAVID_MORENO.pdf" data-l="es">Descargar CV (ES)</a>
 <a class="btn p" href="cv/CV_EN_PRO_DAVID_MORENO.pdf" data-l="en">Download CV (EN)</a>
+<a class="btn" href="#video"><span data-l="es">Ver mi video</span><span data-l="en">Watch my video</span></a>
 <a class="btn" href="#proyectos"><span data-l="es">Ver proyectos</span><span data-l="en">View projects</span></a>
 <a class="btn g" href="cv/CV_EN_PRO_DAVID_MORENO.pdf" data-l="es">CV en inglés</a>
 <a class="btn g" href="cv/CV_ES_PRO_DAVID_MORENO.pdf" data-l="en">CV in Spanish</a>
@@ -160,6 +166,12 @@ html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none!important}
 <div class="stat"><b>10</b><span data-l="es">países de LATAM</span><span data-l="en">LATAM countries</span></div>
 <div class="stat"><b>USD 2M</b><span data-l="es">presupuesto máx.</span><span data-l="en">largest budget</span></div>
 </div>
+
+<section id="video" class="video">
+<h2><span data-l="es">Video de presentación</span><span data-l="en">Video introduction</span></h2><p class="sub"><span data-l="es">Quién soy y cómo trabajo, en pocos minutos</span><span data-l="en">Who I am and how I work, in a few minutes</span></p>
+<div class="video-frame"><iframe src="https://www.loom.com/embed/325df53d15b54e7091747e068844db94" title="Video de presentación de David Camilo Moreno Sánchez" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+<p class="alt"><a href="https://www.loom.com/share/325df53d15b54e7091747e068844db94" target="_blank" rel="noopener"><span data-l="es">Abrir el video en Loom →</span><span data-l="en">Open the video on Loom →</span></a></p>
+</section>
 
 <section id="trayectoria" class="tls">
 <div class="tl-head"><div><h2><span data-l="es">Mi trayectoria, año por año</span><span data-l="en">My career, year by year</span></h2><p class="sub"><span data-l="es">Experiencia y estudios en una sola línea de tiempo</span><span data-l="en">Experience and studies on a single timeline</span></p></div>
